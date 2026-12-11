@@ -1,0 +1,4 @@
+# Keep course materials, the AI form, drafts and local source files out of the public site.
+/*
+!/.gitignore
+!/index.html
