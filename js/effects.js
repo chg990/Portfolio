@@ -166,64 +166,101 @@ function setupComparison(){
 }
 setupComparison();
 
-// The existing night sky is also a drawing surface. Each stroke fades independently.
-const pathsInSky=[];
-let pen=null;
-function addStar(path,x,y,t){
- const last=path.at(-1);
- if(last&&Math.hypot((x-last.x)*sky.clientWidth,(y-last.y)*sky.clientHeight)<32)return;
- path.push({x,y,t});
- if(path.length>32)path.shift()
-}
-function newPath(){
- const path=[];
- if(pathsInSky.length===5)pathsInSky.shift();
- pathsInSky.push(path);return path
-}
-sky.addEventListener('pointerdown',e=>{
- if(paused||e.button||!e.isPrimary)return;
- const path=newPath();
- pen={path,id:e.pointerId};sky.setPointerCapture(e.pointerId);
- addStar(path,e.offsetX/sky.clientWidth,e.offsetY/sky.clientHeight,clock)
-});
-sky.addEventListener('pointermove',e=>{
- if(paused||pen?.id!==e.pointerId)return;
- addStar(pen.path,e.offsetX/sky.clientWidth,e.offsetY/sky.clientHeight,clock)
-});
-sky.addEventListener('lostpointercapture',()=>{pen=null});
-sky.addEventListener('pointerup',e=>{
- if(paused||pen?.id!==e.pointerId||pen.path.length!==1)return;
- const path=pen.path,{x,y}=path[0];
- const radius=Math.min(100,sky.clientWidth*.18);
- for(let i=0;i<5;i++){
-  const a=i*1.31+x*5,r=radius*(i%2?.6:1);
-  addStar(path,x+r*Math.cos(a)/sky.clientWidth,y+r*Math.sin(a)/sky.clientHeight,clock+.085*(i+1))
- }
-});
-function lightSky(ctx,w,h,t){
- if(paused){pathsInSky.length=0;return}
- ctx.save();ctx.strokeStyle='#fff';ctx.fillStyle='#fff';ctx.lineWidth=1;
- for(const path of pathsInSky){
-  let prev;
-  for(const p of path){
-   const age=t-p.t;
-   if(age<0||age>5.5)continue;
-   const x=p.x*w,y=p.y*h,fade=limit((5.5-age)/2.3),light=Math.exp(-age*4);
-   if(prev){
-    const length=limit(age*10);
-    ctx.globalAlpha=fade*(.42+.5*light);
-    ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(prev.x+(x-prev.x)*length,prev.y+(y-prev.y)*length);ctx.stroke()
-   }
-   const size=4+13*light;
-   ctx.globalAlpha=fade;
-   ctx.beginPath();ctx.moveTo(x,y-size);ctx.lineTo(x+1.65,y-1.65);ctx.lineTo(x+size,y);
-   ctx.lineTo(x+1.65,y+1.65);ctx.lineTo(x,y+size);ctx.lineTo(x-1.65,y+1.65);
-   ctx.lineTo(x-size,y);ctx.lineTo(x-1.65,y-1.65);ctx.fill();
-   if(age<1){
-    ctx.globalAlpha=light*.85;ctx.beginPath();ctx.arc(x,y,7+45*(1-light),0,Math.PI*2);ctx.stroke()
-   }
-   prev={x,y}
+// [x, y, apparent magnitude] from an orthographic projection of the main stars.
+// Positions: https://en.wikipedia.org/wiki/Lists_of_stars_by_constellation
+// Line reference: https://github.com/Stellarium/stellarium/tree/master/skycultures/modern
+const skyPatterns=[
+ // 카시오페이아자리
+ {id:'Cas',points:[[-50,-16,3.4],[-20,4,2.7],[4,-7,2.5],[31,16,2.2],[50,-16,2.3]],
+  paths:[[0,1,2,3,4]]},
+ // 백조자리
+ {id:'Cyg',points:[[45,-44,3.8],[39,-37,3.8],[34,-14,2.9],[11,4,2.2],[-1,-14,1.3],[-6,25,2.5],[-27,36,3.2],[-50,36,4.7],[29,21,3.9],[50,44,3.1]],
+  paths:[[0,1,2,3,4],[3,5,6,7],[3,8,9]]},
+ // 거문고자리
+ {id:'Lyr',points:[[36,-50,0],[12,-30,4.3],[-6,39,3.5],[-36,50,3.3],[-20,-19,4.2]],
+  paths:[[0,1,2,3,4,1]]},
+ // 북쪽왕관자리
+ {id:'CrB',points:[[41,-32,4.1],[50,3,3.7],[22,32,2.2],[-5,32,3.8],[-27,30,4.6],[-49,13,4.1],[-50,-32,5]],
+  paths:[[0,1,2,3,4,5,6]]},
+ // 작은곰자리
+ {id:'UMi',points:[[-50,-23,2],[-34,-7,4.4],[-12,7,4.2],[16,8,4.3],[20,23,5],[50,13,3],[41,-3,2.1]],
+  paths:[[0,1,2,3,4,5,6,3]]},
+ // 세페우스자리
+ {id:'Cep',points:[[-17,50,3.4],[-21,6,3.5],[21,-2,3.2],[19,37,2.5],[-4,-50,3.2]],
+  paths:[[0,1,2,3,0],[1,4,2]]},
+ // 돌고래자리
+ {id:'Del',points:[[34,50,4],[12,-18,3.6],[1,-45,3.8],[-34,-50,4.3],[-18,-28,4.4]],
+  paths:[[0,1,2,3,4,1]]},
+ // 오리온자리
+ {id:'Ori',points:[[-26,-37,0.4],[-8,11,1.9],[-16,50,2.1],[26,43,0.2],[4,2,2.2],[12,-32,1.6],[0,-50,3.5],[-2,7,1.7]],
+  paths:[[0,1,2,3,4,5,6,0],[1,7,4]]}
+].map(({id,points,paths})=>{
+ // Trace only the specified edges, without connecting separate strokes.
+ const edges=[],arrival=Array(points.length).fill(Infinity);
+ let length=0;
+ for(const path of paths){
+  for(let i=1;i<path.length;i++){
+   const a=path[i-1],b=path[i],from=points[a],to=points[b];
+   const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
+   arrival[a]=Math.min(arrival[a],length);
+   edges.push({from,to,start:length,distance});
+   length+=distance;
+   arrival[b]=Math.min(arrival[b],length)
   }
+ }
+ const extent=axis=>Math.max(...points.map(p=>Math.abs(p[axis])));
+ return {id,points,edges,arrival,length,rx:extent(0),ry:extent(1)}
+});
+
+const skyDeck=[],skySketches=[];
+const skyLifetime=5.5,skyFade=2.3,traceTime=.85;
+let lastPattern;
+sky.addEventListener('click',e=>{
+ if(paused||e.button)return;
+ // On a fresh deck, set aside the previous pattern for the first draw.
+ const reserved=skyDeck.length?null:lastPattern;
+ if(!skyDeck.length)skyDeck.push(...skyPatterns.filter(p=>p!==reserved));
+ const index=Math.floor(Math.random()*skyDeck.length);
+ if(reserved)skyDeck.push(reserved);
+ lastPattern=skyDeck.splice(index,1)[0];
+ skySketches.push({pattern:lastPattern,x:e.offsetX/sky.clientWidth,y:e.offsetY/sky.clientHeight,t:clock})
+});
+
+function lightSky(ctx,w,h,t){
+ if(paused){skySketches.length=0;return}
+ while(skySketches.length&&t-skySketches[0].t>=skyLifetime)skySketches.shift();
+ if(!skySketches.length)return;
+ const scale=Math.min(225,w*.44,h*.34)/100;
+ ctx.save();ctx.fillStyle=ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.lineCap='round';
+ for(const {pattern,x,y,t:born} of skySketches){
+  const age=t-born,fade=limit((skyLifetime-age)/skyFade);
+  const marginX=pattern.rx*scale+14,marginY=pattern.ry*scale+14;
+  const travel=pattern.length*limit(age/traceTime);
+  ctx.save();
+  ctx.translate(limit(x*w,marginX,w-marginX),limit(y*h,marginY+h*.11,h-marginY));
+  ctx.globalAlpha=fade*.65;
+  ctx.beginPath();
+  for(const {from,to,start,distance} of pattern.edges){
+   if(travel<=start)break;
+   const progress=limit((travel-start)/distance);
+   ctx.moveTo(from[0]*scale,from[1]*scale);
+   ctx.lineTo((from[0]+(to[0]-from[0])*progress)*scale,(from[1]+(to[1]-from[1])*progress)*scale)
+  }
+  ctx.stroke();
+  ctx.globalAlpha=fade;
+  ctx.shadowColor='rgba(255,255,255,.7)';ctx.shadowBlur=7;
+  pattern.points.forEach(([px,py,mag],i)=>{
+   const elapsed=age-traceTime*pattern.arrival[i]/pattern.length;
+   if(elapsed<0)return;
+   const cx=px*scale,cy=py*scale;
+   const size=7.5-mag*.85+6*Math.exp(-elapsed*7),core=size*.26;
+   ctx.beginPath();ctx.moveTo(cx,cy-size);
+   ctx.lineTo(cx+core,cy-core);ctx.lineTo(cx+size,cy);
+   ctx.lineTo(cx+core,cy+core);ctx.lineTo(cx,cy+size);
+   ctx.lineTo(cx-core,cy+core);ctx.lineTo(cx-size,cy);
+   ctx.lineTo(cx-core,cy-core);ctx.fill()
+  });
+  ctx.restore()
  }
  ctx.restore()
 }

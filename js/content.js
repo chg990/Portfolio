@@ -56,7 +56,7 @@ const projects=[
   ]
  },
  {
-  type:'TEAM PROJECT',when:'2026.07–11 · AIAD',
+  type:'TEAM PROJECT',when:'2026.06–11 · AIAD',
   title:'광주 소음 취약지도',
   intro:'저희 팀은 이 지도로 호남IS해커톤과 ICT 빌드업 캠프에 참여했습니다. 광주에서 소음에 취약한 곳과 그곳을 피해 갈 수 있는 길을 지도에 표시했습니다. 저는 팀원들과 소음 예측 모델을 설계하고 대시보드 개발을 맡았습니다.',
   notes:[
