@@ -228,9 +228,9 @@ function createGlobe(canvas,software=false){
   }
  }
  const draw=gl?program():basic();
- return (time,turn,tilt,scroll,pulse)=>{
-  const pitch=tilt+1.1*scroll+.4+.042*cos(time*.23);
-  const yaw=turn+1.92*scroll-1.855+.7*sin(.131*time);
+ return (time,turn,tilt,scroll,pulse,spinTime=time)=>{
+  const pitch=tilt+1.1*scroll+.4+.042*cos(spinTime*.23);
+  const yaw=turn+1.92*scroll-1.855+.7*sin(.131*spinTime);
   draw(matrix(pitch,yaw,-.17+scroll*.92),time,pulse)
  }
 }

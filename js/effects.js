@@ -154,13 +154,38 @@ function setupComparison(){
   motion=requestAnimationFrame(step)
  }
  buttons.forEach(b=>b.addEventListener('click',()=>move(b.dataset.time)));
- slider.addEventListener('input',()=>{
+ function setCut(val){
   stop();
-  const val=Number(slider.value);
   setMode(val===100?'0':val===0?'1':'split');draw(val)
- });
- slider.addEventListener('change',()=>{
+ }
+ function snap(){
   if(position<4)move('1');else if(position>96)move('0')
+ }
+ // Keep the native range for keyboard and assistive technology. The map is the drag surface.
+ slider.addEventListener('input',()=>setCut(slider.valueAsNumber));
+ slider.addEventListener('change',snap);
+ const knob=box.querySelector('.divider i');
+ function cutAt(g,x){
+  setCut(Math.round(limit((x-g.left-g.offset)/g.width)*100))
+ }
+ bindDrag(box,{
+  start(g){
+   if(!g.touch)slider.focus({preventScroll:true});
+   const rect=box.getBoundingClientRect(),handle=knob.getBoundingClientRect();
+   const dx=g.x-handle.left-handle.width/2,dy=g.y-handle.top-handle.height/2;
+   g.grabbed=Math.abs(dx)<=24&&Math.abs(dy)<=24;
+   g.left=rect.left;g.width=rect.width;g.offset=g.grabbed?dx:0
+  },
+  move(g,x){
+   box.classList.add('dragging');
+   cutAt(g,x)
+  },
+  finish(g,cancelled){
+   box.classList.remove('dragging');
+   if(cancelled||(!g.dragged&&g.grabbed))return;
+   if(!g.dragged)cutAt(g,g.x);
+   snap()
+  }
  });
  setMode('0');draw(100)
 }
