@@ -1,6 +1,9 @@
 Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
 with Reserved Font Name Pretendard.
 
+Jade Welcome ExtraBold is a subset of Pretendard JP ExtraBold.
+Copyright (c) 2023 Kil Hyung-jin.
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://scripts.sil.org/OFL

@@ -10,6 +10,13 @@
  font-weight:601 900;
  src:url("../assets/fonts/Pretendard-ExtraBold.subset.woff2") format("woff2")
 }
+/* Pretendard JP ExtraBold · こんにちは / 大家好 · SIL OFL 1.1 */
+@font-face{
+ font-family:WelcomeJP;
+ font-display:swap;
+ font-weight:800;
+ src:url("data:font/woff2;base64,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") format("woff2")
+}
 *{box-sizing:border-box}
 :root{--pad:5.4vw;--black:#090909;--paper:#f6f6f6;--line:1px solid #b9b9b9;--top:92px;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;color-scheme:dark}
 html{background:var(--black);scroll-padding-top:0}
@@ -27,7 +34,18 @@ img{filter:grayscale(1);display:block;max-width:100%}
 .skip{position:fixed;top:-80px;left:10px;z-index:12;color:#111;background:#fff;padding:12px}
 .skip:focus{top:8px}
 .ne{transform:rotate(-45deg)}.down{transform:rotate(90deg)}.up{transform:rotate(-90deg)}.left{transform:rotate(180deg)}
-#head{position:fixed;z-index:8;width:100%;top:0;left:0;color:white;mix-blend-mode:difference;height:var(--top);padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;transition:transform .32s ease}
+#welcome{
+ position:fixed;inset:0;z-index:40;width:100%;height:100%;display:grid;place-items:center;
+ background:var(--black);color:white;touch-action:manipulation;user-select:none;
+ font-size:min(15vw,5.8vw + 34px,18vh,158px);font-weight:800;line-height:1.15;letter-spacing:-.05em
+}
+#welcome span{grid-area:1/1;opacity:0;white-space:nowrap}
+#welcome span:is([lang=ja],[lang=zh]){font-family:WelcomeJP,sans-serif;font-size:.92em}
+#welcome span:is([lang=es],[lang=en]){font-size:1.08em}
+#welcome.leaving{pointer-events:none}
+#welcome:not(.leaving)~#head{opacity:0}
+#welcome:not(.leaving)~main :is(.clip>span,.intro,#object){animation-play-state:paused}
+#head{position:fixed;z-index:8;width:100%;top:0;left:0;color:white;mix-blend-mode:difference;height:var(--top);padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;transition:transform .32s ease,opacity .5s ease}
 #head.out{transform:translateY(-102%)}
 .brand{display:flex;align-items:center;height:48px;font-size:40px;font-weight:800;line-height:1;letter-spacing:-.04em}
 .brand span{transform:skewX(-13deg);-webkit-text-stroke:.025em currentColor}

@@ -128,7 +128,8 @@ window.addEventListener('pointermove',e=>{
 },{passive:true});
 function frame(ms){
  requestAnimationFrame(frame);
- if(document.hidden||$('reader').open)return;
+ const intro=$('welcome');
+ if(document.hidden||$('reader').open||(!dirty&&intro&&!intro.classList.contains('leaving')))return;
  const dt=Math.min(.05,(ms-prevTime)/1000);
  if(!dirty && (dt<.015 || paused || (lastY>innerHeight*1.1&&!visibleSky)))return;
  prevTime=ms;
