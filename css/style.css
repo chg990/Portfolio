@@ -1,0 +1,103 @@
+@font-face{
+ font-family:MonoSans;
+ font-display:swap;
+ font-weight:100 600;
+ src:url("../assets/fonts/Pretendard-Medium.subset.woff2") format("woff2")
+}
+@font-face{
+ font-family:MonoSans;
+ font-display:swap;
+ font-weight:601 900;
+ src:url("../assets/fonts/Pretendard-ExtraBold.subset.woff2") format("woff2")
+}
+*{box-sizing:border-box}
+:root{--pad:5.4vw;--black:#090909;--paper:#f6f6f6;--line:1px solid #b9b9b9;--top:92px;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;color-scheme:dark}
+html{background:var(--black);scroll-padding-top:0}
+body{margin:0;font-family:MonoSans,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#fafafa;word-break:keep-all;overflow-wrap:anywhere;line-height:1.65;letter-spacing:-.025em}
+body:has(dialog[open]){overflow:hidden}
+h1,h2,h3,h4,p,figure,dl,dd{margin:0}
+h1,h2,h3,h4{line-height:1.14;text-wrap:balance}
+p{text-wrap:pretty}
+a,button,summary{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+button{font:inherit;letter-spacing:inherit;background:none;border:0;padding:0}
+a:focus-visible,button:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+svg{width:1em;height:1em;fill:currentColor;display:block}
+img{filter:grayscale(1);display:block;max-width:100%}
+::selection{color:#111;background:#ddd}
+.skip{position:fixed;top:-80px;left:10px;z-index:12;color:#111;background:#fff;padding:12px}
+.skip:focus{top:8px}
+.ne{transform:rotate(-45deg)}.down{transform:rotate(90deg)}.up{transform:rotate(-90deg)}.left{transform:rotate(180deg)}
+#head{position:fixed;z-index:8;width:100%;top:0;left:0;color:white;mix-blend-mode:difference;height:var(--top);padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;transition:transform .32s ease}
+#head.out{transform:translateY(-102%)}
+.brand{display:flex;align-items:center;height:48px}.brand svg{width:55px;height:34px}
+#head nav{position:absolute;left:50%;display:flex;align-items:center;gap:clamp(23px,3.1vw,56px);transform:translateX(-50%);font-size:15px}
+#head nav a,.ai{position:relative;padding:8px 0}
+#head nav a:after,.ai:after{content:'';position:absolute;height:1px;bottom:4px;background:currentColor;left:0;right:0;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+#head nav a:hover:after,.ai:hover:after,#head a[aria-current]:after{transform:scaleX(1)}
+.utils,.ai,.menu,.scroll,.base,.round,.drag,.overline{display:flex;align-items:center}
+.utils{gap:28px}
+.ai{gap:4px;font-size:14px}.ai svg{font-size:17px}
+#motion{display:grid;width:38px;height:38px;border:1px solid #818181;border-radius:50%;place-items:center;transition:border-color .24s}
+#motion:hover{border-color:white}
+#motion span{height:12px;width:8px;border-inline:2px solid white}
+.paused #motion span{border:6px solid transparent;border-right:0;border-left:9px solid white;width:0;transform:translateX(1px)}
+.menu{display:none}
+#cover{height:133svh;position:relative}
+#hero{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;background:var(--black)}
+#metal{position:absolute;width:min(52vw,91svh);aspect-ratio:1;top:49%;left:73.7%;transform:translate(-50%,-50%);will-change:transform}
+#object{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#object:active{cursor:grabbing}
+.titleBlock{position:absolute;left:var(--pad);top:50%;transform:translateY(-49%);pointer-events:none;will-change:transform}
+.overline{font-family:MonoSans,sans-serif;font-size:clamp(13px,1.02vw,18px);font-weight:600;letter-spacing:.015em;gap:12px;color:#dfdfdf}
+.dot{display:inline-block;border-radius:50%;background:currentColor;width:7px;height:7px}
+.rule{width:35px;height:1px;background:#868686;display:inline-block}
+h1{font:800 min(10.45vw,18svh)/.885 MonoSans,Arial,sans-serif;letter-spacing:-.052em;margin:.24em 0 .26em -.055em;color:#fafafa}
+.clip{display:block;overflow:hidden;padding-right:.08em}
+.clip>span{display:flex;align-items:flex-start;gap:.13em;padding-bottom:.04em}
+.asterisk{margin-top:.14em;font-size:.45em;animation:spin 19s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.titleBlock p{font-size:clamp(16px,1.35vw,24px);line-height:1.56;color:#c4c4c4;font-weight:450;letter-spacing:-.035em}
+.titleBlock strong{color:white}
+.base{position:absolute;bottom:5.1svh;left:var(--pad);right:var(--pad);justify-content:space-between;pointer-events:none}
+.scroll{gap:15px;font:12px var(--mono);letter-spacing:.085em;pointer-events:auto}
+.round{width:46px;height:46px;border-radius:50%;border:1px solid #777;justify-content:center;transition:color .3s,background .3s}
+.round svg{width:21px;height:21px}
+.scroll:hover .round,.round:hover{background:white;color:black;border-color:white}
+.drag{gap:11px;font-size:14px;color:#b8b8b8}
+.drag svg{width:31px;height:14px}
+@keyframes lift{from{transform:translateY(108%) skewY(3deg)}to{transform:none}}
+@keyframes appear{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes into{from{scale:.82;opacity:0}to{scale:1;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .clip>span{animation:lift .9s cubic-bezier(.18,.8,.22,1) backwards}
+ .clip+.clip>span{animation-delay:.075s}
+ .intro{animation:appear .8s .21s backwards}
+ #object{animation:into 1.1s cubic-bezier(.2,.7,.3,1) backwards}
+}
+@media(max-width:850px){
+ :root{--top:74px;--pad:5.5vw}
+ #head nav{display:none}.brand svg{width:46px}.utils{gap:18px}
+ .menu{width:35px;min-height:42px;display:flex;justify-content:center;flex-direction:column;gap:6px}.menu i{width:28px;height:1.5px;background:currentColor}
+ #motion{width:34px;height:34px}
+}
+@media(max-aspect-ratio: 1/1){
+ #metal{width:min(92vw,57svh);top:64%;left:59%}
+ .titleBlock{top:max(13.8svh,85px);transform:none}
+ h1{font-size:min(18.9vw,10.7svh);margin:.22em 0 .25em -.052em}
+ .titleBlock p{font-size:clamp(14px,2.25vw,18px)}
+ .base{bottom:max(3.8svh,env(safe-area-inset-bottom))}
+ .scroll{font-size:10px;letter-spacing:.04em;gap:9px}.round{width:39px;height:39px}
+ .drag{font-size:12px;gap:7px}.drag svg{width:23px}
+ .overline{gap:9px}
+}
+@media(max-aspect-ratio:3/4){
+ #metal{top:67%;left:53%;width:min(105vw,50svh)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ :root{--top:55px}
+ .brand svg{width:39px}.titleBlock p{font-size:13px}
+ .overline,.ai{font-size:12px}.base{bottom:3.2svh}.scroll,.drag{font-size:11px}
+ .round{width:31px;height:31px}
+}
+@media(max-width:360px){.scroll{font-size:9px}.drag{font-size:11px}.base{bottom:2.5svh}.titleBlock p{font-size:13px}}
+

@@ -1,4 +1,23 @@
-# Keep course materials, the AI form, drafts and local source files out of the public site.
+# 공개할 웹 파일만 허용합니다. 제출본, 참고자료, 도구와 로컬 문서는 제외합니다.
 /*
+!/.gitattributes
 !/.gitignore
 !/index.html
+!/css/
+/css/*
+!/css/*.css
+!/js/
+/js/*
+!/js/*.js
+!/assets/
+/assets/*
+!/assets/fonts/
+/assets/fonts/*
+!/assets/fonts/*.woff2
+!/assets/fonts/LICENSE.txt
+!/assets/images/
+/assets/images/*
+!/assets/images/*.webp
+!/assets/data/
+/assets/data/*
+!/assets/data/grid.js
