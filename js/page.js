@@ -4,11 +4,11 @@ const join=(list,fn)=>list.map(fn).join('');
 const heading=(english,ko)=>`<div class="kicker reveal"><span>${icon('spark','mark')}${english}</span><i></i>${ko}</div>`;
 const prose=items=>join(items,([heading,p])=>`<div class="paragraph reveal"><h4>${heading}</h4><p>${p}</p></div>`);
 const strengths=[
- ['Python · 모델 설계','가장 자신 있는 언어는 Python입니다. 광주 소음 취약지도 프로젝트에서는 팀원들과 함께 소음 예측 모델을 설계했습니다.',
+ ['데이터 분석과 예측','Python으로 예측 모델을 설계하고, 예측값과 실측값을 비교해 어떤 조건에서 오차가 커지는지 파악합니다.',
   '<path d="M4 3v25h25M8 23l6-9 6 3 8-11"/><circle cx="14" cy="14" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="28" cy="6" r="2"/>'],
- ['대시보드 개발','지도에서 시간대와 구역을 고르면 예상 소음과 주변 시설을 함께 볼 수 있도록 화면을 구성했습니다.',
+ ['데이터 시각화','사용자가 시간대별 변화나 지역별 차이를 한눈에 비교할 수 있도록 대시보드를 구성합니다.',
   '<rect x="3" y="5" width="26" height="22" rx="1.5"/><path d="M3 11h26M12 11v16M16 22v-4m4 4v-7m4 7v-5"/>'],
- ['소통과 의견 조율','대시보드에 어떤 기능이 필요할지 팀원들과 의논하며 화면을 어떻게 바꿀지 함께 정했습니다.',
+ ['소통과 의견 조율','의견이 갈리면 각자 어떤 점을 중요하게 생각하는지 듣고, 팀원들과 함께 우선순위를 정합니다.',
   '<path d="M2 5h19v13H11l-5 4v-4H2zM25 11h5v13h-4v4l-6-4h-7v-2M7 10h9m-9 4h6"/>']
 ];
 const about=`<section id="about" class="light block" aria-label="자기소개">
