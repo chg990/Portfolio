@@ -4,7 +4,7 @@
 .block{padding:clamp(100px,9vw,170px) var(--pad)}
 .light{color:var(--black);background:var(--paper)}
 #about{border-radius:var(--curve,0px) var(--curve,0px) 0 0}
-.kicker,.kicker>span,.micro,.switch,.legend{display:flex;align-items:center}
+.kicker,.kicker>span,.switch,.legend{display:flex;align-items:center}
 .kicker{font-size:15px;gap:24px}
 .kicker>span{gap:12px;font:14px var(--mono);letter-spacing:.075em}
 .kicker .mark{font-size:21px}
@@ -92,8 +92,7 @@
 .art .study{width:78%;position:absolute;inset:0;margin:auto;transition:scale .7s var(--ease)}
 .art img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;transition:scale .8s var(--ease)}
 .art:hover img,.art:hover .study{scale:1.05}
-.micro{font:13px var(--mono);gap:10px;letter-spacing:.055em}
-.micro:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.micro{font:13px var(--mono);letter-spacing:.055em}
 .caption h3{margin:.7em 0 .4em}
 .caption .when{margin-top:.55em}
 .tags{margin-top:1.7em}
@@ -249,13 +248,7 @@ section[tabindex="-1"],article[tabindex="-1"],main[tabindex="-1"]{outline:none}
  .seam .wave{stroke-width:.8}
  .event{scroll-margin-top:28px}
 }
-@media(max-aspect-ratio:1/1) and (min-height:736px){
- #metal{width:min(105vw,47svh);top:67.7%}
-}
-@media(max-width:500px) and (min-height:800px){
- #metal{width:min(105vw,50svh);top:67%}
-}
-@media(max-height:390px){.titleBlock{top:50%}}
+@media(max-height:390px) and (orientation:landscape){.titleBlock{top:50%}}
 .js .study:not(.inView) *,.plate:not(.current) .study *{animation-play-state:paused}
 @media(max-height:760px) and (min-width:801px){.ambition{position:static}}
 @media(min-aspect-ratio:2/1) and (min-width:801px){.ambition,.visual{position:static}}
