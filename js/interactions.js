@@ -2,7 +2,7 @@
 // Native page scrolling controls the scenes. No wheel or touch scroll interception.
 const all=(selector,root=document)=>Array.from(root.querySelectorAll(selector));
 const sections=menuLinks.map(([id])=>$(id));
-const navigation=all('#head nav a'),head=$('head'),words=all('#quote span');
+const navigation=all('#head nav a'),head=$('head');
 const plates=all('.plate'),links=all('.tracks a'),events=all('.event'),phases=all('.phase');
 const projectPhoto=document.querySelector('.parallax'),wipe=$('wipe'),sheet=$('about'),phasesBox=document.querySelector('.phases');
 const labels={start:'TAEHYUN',about:'PROFILE',journey:'JOURNEY',work:'PROJECTS',study:'STUDY',skills:'REFLECT',future:'ROADMAP',credits:'CREDITS'};
@@ -50,12 +50,31 @@ document.addEventListener('click',e=>{
  if(!$(id))return;
  e.preventDefault();travel(id)
 });
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(({target,isIntersecting})=>{
-  if(isIntersecting){target.classList.add('seen');observer.unobserve(target)}
- })
-},{rootMargin:'0px 0px -5% 0px'});
-all('.reveal').forEach(node=>observer.observe(node));
+// Use the same scroll positions in both directions. Only the lower edge stages new text.
+const entries=all('#story .reveal').map(node=>({node,shift:0,progress:1}));
+function revealStory(h){
+ const span=Math.min(220,h*.21),distance=Math.min(54,span*.26);
+ const focus=document.querySelector(':focus-visible');
+ // Measure before writing styles, subtracting the previous frame's translation.
+ for(const item of entries)item.top=item.node.getBoundingClientRect().top-item.shift;
+ let previous,column=0;
+ for(const item of entries){
+  const {node,top}=item;
+  // Stagger adjacent items only when they share a row in the current layout.
+  const sameRow=previous&&previous.node.parentElement===node.parentElement&&Math.abs(previous.top-top)<1;
+  column=sameRow?column+1:0;
+  previous=item;
+  const t=paused||node.contains(focus)?1:limit((h-top)/span-column*.16);
+  const shift=distance*(1-t)**2;
+  if(t===item.progress&&item.shift===shift)continue;
+  item.progress=t;
+  item.shift=shift;
+  node.style.translate=item.shift?'0 '+item.shift+'px':'';
+  node.style.setProperty('--enter',t*t*(3-2*t));
+ }
+}
+document.addEventListener('focusin',()=>dirty=true);
+document.addEventListener('focusout',()=>dirty=true);
 const activeArt=new IntersectionObserver(entries=>{
  for(const {target,isIntersecting} of entries)target.classList.toggle('inView',isIntersecting)
 },{rootMargin:'120px'});
@@ -119,16 +138,16 @@ function soundWave(h){
 function updateScroll(y){
  const h=innerHeight;
  scrollRobot(h);soundWave(h);
- const quote=$('quote').getBoundingClientRect(),rail=phasesBox.getBoundingClientRect();
+ const rail=phasesBox.getBoundingClientRect();
  const bounds=seams.map(({section})=>section.getBoundingClientRect().top);
  const visibleSection=sections.filter(el=>el.getBoundingClientRect().top<=35).at(-1);
  const center=h*.49;
- const progress=limit((h*.88-quote.top)/Math.min(h*.45,quote.height+h*.17));
  const readings=events.map(el=>el.getBoundingClientRect());
  const photo=projectPhoto.parentElement.getBoundingClientRect();
  const id=sections.filter(el=>el.getBoundingClientRect().top<=h*.32).at(-1)?.id;
  const past=phases.map(el=>el.getBoundingClientRect().top<center+45);
  visibleSky=$('end').getBoundingClientRect().top<h;
+ revealStory(h);
  if(id!==lastSection){
   navigation.forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
   lastSection=id;
@@ -140,7 +159,6 @@ function updateScroll(y){
  if(y<80||y<lastY||covering)head.classList.remove('out');
  else if(y>lastY)head.classList.add('out');
  if(y<2*h)sheet.style.setProperty('--curve',paused?'0px':limit(1-y/(.76*h))*Math.min(84,innerWidth*.095)+'px');
- words.forEach((node,i)=>node.classList.toggle('read',progress*words.length>i));
  selectEvent(readings.reduce((best,r,i)=>Math.abs(r.top+r.height*.5-center)<Math.abs(readings[best].top+readings[best].height*.5-center)?i:best,0));
  $('rail').style.transform='scaleY('+(paused?1:limit((center+45-rail.top)/rail.height))+')';
  phases.forEach((node,i)=>node.classList.toggle('past',past[i]));

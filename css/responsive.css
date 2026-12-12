@@ -93,4 +93,4 @@
 @media(min-width:801px) and (max-height:640px){
  .ambition,.identity{position:static}
 }
-@media(prefers-reduced-motion:reduce){.reveal{transition:none}}
+@media print{.reveal{--enter:1!important;translate:none!important}}
