@@ -102,13 +102,15 @@ const study=`<section id="study" class="block" aria-labelledby="studyTitle">
  <h3 id="resultsTitle" class="reveal">학습 스타일 진단 결과</h3>
  <div class="studyCharts" style="--max-count:${Math.max(...studyResults.flatMap(group=>group.counts.map(([,n])=>n)))}">${join(studyResults,studyChart)}</div>
  </section></section>`;
+const reviewColumns=['역량','돌아본 경험','깨달은 점과 실천 계획'];
 const skills=`<section id="skills" class="light block" aria-labelledby="reviewTitle">
  ${heading('ASSESSMENT','<h2 id="reviewTitle">평생학습역량 자기평가</h2>')}
- <div class="reviewLabels reveal" aria-hidden="true"><span>역량</span><span>경험을 통해 알게 된 점</span><span>개선할 점과 실천 계획</span></div>
- ${join(competencies,([name,now,plan])=>`<article class="skill reveal">
+ <p class="reviewIntro reveal">${reviewIntro}</p>
+ <div class="reviewLabels reveal" aria-hidden="true">${join(reviewColumns,label=>`<span>${label}</span>`)}</div>
+ ${join(competencies,([name,experience,insight,plan])=>`<article class="skill reveal">
  <h3>${name}</h3>
- <div><span>경험을 통해 알게 된 점</span><p>${now}</p></div>
- <div><span>개선할 점과 실천 계획</span><p>${plan}</p></div>
+ <div><span>${reviewColumns[1]}</span><p>${experience}</p></div>
+ <div><span>${reviewColumns[2]}</span><p><strong>${insight}</strong>${plan}</p></div>
  </article>`)}
  </section>`;
 const aiCopy=`<h2 class="reveal">OpenAI Codex</h2>${prose([
@@ -116,16 +118,21 @@ const aiCopy=`<h2 class="reveal">OpenAI Codex</h2>${prose([
  ['글 초안 작성','대학 생활과 공부 습관을 바탕으로 자기소개와 활동 소감, 학습 계획 초안 작성'],
  ['시각화와 웹 제작','흑백 디자인과 3D 애니메이션 제작, 소음 지도 시각화, PC와 모바일 화면 점검']
 ])}`;
+const phaseBody=body=>Array.isArray(body)
+ ?join(body,([name,schedule,goal])=>`<div class="paragraph"><h4>${name}</h4><small>${schedule}</small><p>${goal}</p></div>`)
+ :`<p>${body}</p>`;
 const future=`<section id="future" class="block" aria-label="학습 로드맵">
  ${heading('ROADMAP','학습 로드맵')}
  <div class="columns">
  <div class="ambition reveal"><h2 class="sectionTitle">네트워크<br>엔지니어의 꿈</h2>
- <p>제가 네트워크 엔지니어가 되고 싶은 이유는 현장에서 직접 장비를 다룰 수 있기 때문입니다. 장비를 연결해 통신이 잘되는지 확인하고, 연결이 끊기면 어디서 문제가 생겼는지 하나씩 짚어 가며 원인을 찾는 일을 해 보고 싶습니다.</p>
- <p>데이터가 오가는 과정에서 개인 정보를 어떻게 보호할 수 있을지도 궁금합니다. AI를 활용하는 서비스가 늘수록 보안이 더 중요해질 거라고 생각해 네트워크와 보안을 함께 공부하려고 합니다.</p></div>
- <div class="phases"><i id="rail"></i>${join(roadmap,([time,title,p])=>`<article class="phase reveal"><span>${time}</span><h3>${title}</h3><p>${p}</p></article>`)}</div>
+ <p>저는 AI로 일하는 방식이 달라져도 현장에서 필요한 네트워크 엔지니어가 되고 싶습니다.</p>
+ <p>광주 소음 지도를 만들 때 예측값과 실측값을 비교해 보니 조용한 곳에서 오차가 컸습니다. 네트워크 현장에서도 AI가 짚어 낸 장애 원인이 맞는지 사용자가 겪은 증상과 장비 상태를 살펴 직접 판단하고 싶습니다.</p>
+ <p>분석 도구가 바뀌면 어떤 상황에서 결과를 신뢰할 수 있는지도 다시 배워야 합니다. 졸업 후에도 새 도구를 접하면 전에 해결했던 문제에 적용해 결과를 비교해 보고, 사용자의 개인정보를 안전하게 다루는 방법도 함께 익히겠습니다.</p></div>
+ <div class="phases"><i id="rail"></i>${join(roadmap,([time,title,...parts])=>`<article class="phase reveal"><span>${time}</span><h3>${title}</h3>${join(parts,phaseBody)}</article>`)}</div>
  </div></section>
  <section id="reflection" class="light block" aria-labelledby="reflectionTitle">
  ${heading('REFLECTION','<h2 id="reflectionTitle">성찰과 계획</h2>')}
+ <p class="reflectionIntro reveal">${reflectionIntro}</p>
  <div class="reflections">${join(reflections,([title,...paragraphs])=>`<article>
  <h3 class="reveal">${title}</h3>
  ${join(paragraphs,p=>`<p class="reveal">${p}</p>`)}
