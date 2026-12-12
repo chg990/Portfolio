@@ -5,7 +5,7 @@ const sections=menuLinks.map(([id])=>$(id));
 const navigation=all('#head nav a'),head=$('head');
 const plates=all('.plate'),links=all('.tracks a'),events=all('.event'),phases=all('.phase');
 const projectPhoto=document.querySelector('.parallax'),wipe=$('wipe'),sheet=$('about'),phasesBox=document.querySelector('.phases');
-const labels={start:'TAEHYUN',about:'PROFILE',journey:'JOURNEY',work:'PROJECTS',study:'STUDY',skills:'REFLECT',future:'ROADMAP',credits:'CREDITS'};
+const labels={start:'TAEHYUN',about:'PROFILE',journey:'JOURNEY',work:'PROJECTS',study:'STUDY',skills:'REVIEW',future:'ROADMAP',reflection:'REFLECT',credits:'CREDITS'};
 let lastSection='',lastEvent=-1,covering=false;
 const instant=()=>paused||!Element.prototype.animate;
 const slide='cubic-bezier(.72,0,.22,1)';
@@ -93,7 +93,7 @@ function selectEvent(index){
  });
 }
 // Lines spread out as the paper crosses the screen, then converge into the next surface.
-const seams=['journey','work','study','skills','future'].map(id=>{
+const seams=['journey','work','study','skills','future','reflection','credits'].map(id=>{
  const section=$(id),isLight=section.classList.contains('light');
  const [from,to]=isLight?['#090909','#f6f6f6']:['#f6f6f6','#090909'];
  section.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="seam" viewBox="0 0 1000 120" preserveAspectRatio="none"><rect width="1000" height="120" fill="'+from+'"/><path fill="'+to+'"/>'+Array.from({length:12},(_,i)=>'<path class="wave" stroke="'+(i<6?to:from)+'" opacity="'+(i<6 ? .17+i*.13 : .82-(i-6)*.13)+'"/>').join('')+'</svg>');

@@ -137,11 +137,11 @@
 }
 #skills .kicker{margin-bottom:clamp(36px,4.5vw,80px)}
 .reviewLabels,.skill{display:grid;grid-template-columns:20fr 39fr 41fr;column-gap:4vw;align-items:baseline}
-.reviewLabels{font-size:clamp(15px,1.08vw,21px);padding-bottom:1.1em;color:#545454;border-bottom:1px solid var(--black)}
+.reviewLabels{font-size:clamp(15px,1.08vw,21px);padding-bottom:1.1em;color:#545454;border-bottom:var(--line)}
 .skill{padding-block:clamp(26px,2.75vw,60px);border-bottom:var(--line)}
 .skill>div>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(min-width:851px) and (max-width:1120px){
- #head nav{gap:1.95vw;font-size:14px;white-space:nowrap}
+ #head nav{gap:1.95vw;font-size:14px}
  .utils{gap:16px}
  .reviewLabels,.skill{grid-template-columns:21fr 40fr 39fr;column-gap:3vw}
 }
@@ -151,13 +151,13 @@
  #voice{width:min(95%,440px);margin:25px 0 38px}
  .reviewLabels{display:none}
  .skill{display:block;padding-block:32px}
- .reviewLabels+.skill{border-top:1px solid var(--black)}
+ .reviewLabels+.skill{border-top:var(--line)}
  .skill h3,#study h3{font-size:clamp(24px,5vw,32px)}
  .skill>div{margin-top:1.25em}
  .skill>div>span{position:static;display:block;clip-path:none;width:auto;height:auto;font-size:14px;color:#555;margin-bottom:.38em;font-weight:700}
  .skill p,#study p{font-size:17px;line-height:1.76}
 }
-#future{background:var(--black);padding-bottom:0}
+#future{background:var(--black)}
 .ambition{position:sticky;top:clamp(96px,17vh,215px)}
 .ambition p{margin-top:2em;max-width:27em}
 .phases{border-left:1px solid #404040;position:relative}
@@ -168,6 +168,10 @@
 .phase.past:before,.paused .phase:before{background:white;box-shadow:0 0 22px #ffffff77}
 .phase>span{font-size:16px;color:#d9d9d9}
 .phase h3{font-size:clamp(26px,2.36vw,52px);margin:.44em 0 .53em;letter-spacing:-.05em}
+.reflections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6vw;margin:clamp(48px,5vw,100px) 0 2vw}
+.reflections h3{font-size:clamp(26px,2.6vw,48px);line-height:1.25;letter-spacing:-.05em;margin-bottom:.85em}
+.reflections p{font-size:clamp(17px,1.25vw,22px);color:#3d3d3d;line-height:1.83;letter-spacing:-.026em;text-wrap:pretty}
+.reflections p+p{margin-top:1em}
 #end{height:110svh;min-height:520px;position:relative;display:grid;place-items:center;text-align:center;background:#090909;overflow:hidden}
 #sky{width:100%;height:100%;position:absolute;inset:0;mask-image:linear-gradient(transparent,black 27%)}
 .lastLine{pointer-events:none;position:relative}
@@ -209,7 +213,7 @@ figcaption{font-size:14px;color:#575757;margin-top:.75em}
 .dialogBar,.directory a{display:flex;justify-content:space-between;align-items:center}
 .dialogBar{height:var(--top);margin-bottom:4svh}
 #close{height:44px;width:44px;font-size:32px;display:grid;place-items:center}
-.directory a{border-bottom:1px solid #454545;font-size:clamp(24px,min(8vw,5svh),48px);height:9.9svh;min-height:56px;font-weight:800;letter-spacing:-.05em}
+.directory a{border-bottom:1px solid #454545;font-size:clamp(24px,min(8vw,5svh),48px);height:clamp(48px,calc((96svh - var(--top) - 3rem)/9),9.9svh);font-weight:800;letter-spacing:-.05em}
 .directory svg{width:.8em}
 #wipe{position:fixed;inset:-1px;display:grid;place-items:center;background:#d8d8d8;color:#090909;z-index:30;transform:translateY(100%);visibility:hidden;pointer-events:none}
 #wipe strong{font-size:14vw;letter-spacing:-.065em;line-height:1}
@@ -226,14 +230,18 @@ figcaption{font-size:14px;color:#575757;margin-top:.75em}
 .paused #head.over.lightHead #motion span{border-inline-end-color:transparent;border-block-color:transparent}
 #year1 .stamp{font-size:clamp(60px,8.15vw,180px)}
 section[tabindex="-1"],article[tabindex="-1"],main[tabindex="-1"]{outline:none}
-#journey,#work,#study,#skills,#future{position:relative}
+#journey,#work,#study,#skills,#future,#reflection,#credits{position:relative}
 .seam{position:absolute;top:0;left:0;width:100%;height:clamp(76px,10vw,150px);transform:translateY(-50%);pointer-events:none;z-index:1;overflow:hidden;fill:none;stroke:none}
 .seam .wave{stroke-width:1;vector-effect:non-scaling-stroke}
 #wipe strong{display:flex;overflow:hidden;padding-inline:.1em}
 #wipe span{display:block}
 @media(max-width:800px),(max-height:560px){
  #year1 .stamp{font-size:min(16.1vw,125px)}
- :is(#journey,#work,#study,#skills,#future) .kicker{margin-top:22px}
+ :is(#journey,#work,#study,#skills,#future,#reflection,#credits) .kicker{margin-top:22px}
+ .reflections{grid-template-columns:1fr;gap:36px;margin:42px 0 22px}
+ .reflections article+article{border-top:var(--line);padding-top:36px}
+ .reflections h3{font-size:clamp(24px,5.8vw,32px);margin-bottom:.6em}
+ .reflections p{line-height:1.77}
  .seam .wave{stroke-width:.8}
  .event{scroll-margin-top:28px}
 }

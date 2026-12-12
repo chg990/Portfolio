@@ -4,11 +4,11 @@ const join=(list,fn)=>list.map(fn).join('');
 const heading=(english,ko)=>`<div class="kicker reveal"><span>${icon('spark','mark')}${english}</span><i></i>${ko}</div>`;
 const prose=items=>join(items,([heading,p])=>`<div class="paragraph reveal"><h4>${heading}</h4><p>${p}</p></div>`);
 const strengths=[
- ['Python · 모델 설계','가장 자신 있는 언어는 Python입니다. 팀원들과 함께 광주의 소음 수준을 예측하는 모델을 설계했습니다.',
+ ['Python · 모델 설계','가장 자신 있는 언어는 Python입니다. 광주 소음 취약지도 프로젝트에서는 팀원들과 함께 소음 예측 모델을 설계했습니다.',
   '<path d="M4 3v25h25M8 23l6-9 6 3 8-11"/><circle cx="14" cy="14" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="28" cy="6" r="2"/>'],
  ['대시보드 개발','지도에서 시간대와 구역을 고르면 예상 소음과 주변 시설을 함께 볼 수 있도록 화면을 구성했습니다.',
   '<rect x="3" y="5" width="26" height="22" rx="1.5"/><path d="M3 11h26M12 11v16M16 22v-4m4 4v-7m4 7v-5"/>'],
- ['소통과 의견 조율','개발 방향을 두고 의견이 갈릴 때, 팀원의 말을 끝까지 듣는 게 얼마나 중요한지 배웠습니다.',
+ ['소통과 의견 조율','대시보드에 어떤 기능이 필요할지 팀원들과 의논하며 화면을 어떻게 바꿀지 함께 정했습니다.',
   '<path d="M2 5h19v13H11l-5 4v-4H2zM25 11h5v13h-4v4l-6-4h-7v-2M7 10h9m-9 4h6"/>']
 ];
 const about=`<section id="about" class="light block" aria-label="자기소개">
@@ -29,10 +29,11 @@ const about=`<section id="about" class="light block" aria-label="자기소개">
 function courseList(year){
  const term=coursework[year];
  if(!term)return '';
- return `<section class="courses" aria-label="${term.label} 주요 수강 과목">
- <h4 class="reveal">${term.label} 주요 수강 과목</h4>
- <dl>${join(term.classes,([name,lesson])=>`<div class="reveal"><dt>${name}</dt><dd>${lesson}</dd></div>`)}</dl>
- </section>`
+ const group=(title,items)=>`<section class="courses" aria-label="${title}">
+ <h4 class="reveal">${title}</h4>
+ <dl>${join(items,([name,lesson])=>`<div class="reveal"><dt>${name}</dt><dd>${lesson}</dd></div>`)}</dl>
+ </section>`;
+ return group(term.label+' 주요 수강 과목',term.classes)+(term.training?group('교육 이수 내역',term.training):'')
 }
 const journey=`<section id="journey" class="block" aria-label="대학생활">
  ${heading('JOURNEY','대학생활')}
@@ -52,7 +53,7 @@ const experiment=`<div class="experiment">
  <div class="switch"><strong>소음 취약지도</strong><div role="group" aria-label="시간대 선택"><button data-time="0">낮</button><button data-time="split">비교</button><button data-time="1">밤</button></div></div>
  ${mapMarkup()}<div class="legend">낮은 취약도<i></i>높은 취약도</div>
  <div class="compare" aria-live="polite"></div>
- <small>2026년 2분기 예측 자료를 바탕으로 광주 두 곳을 비교했습니다.</small>
+ <small>2026년 2분기 예측 데이터를 바탕으로 광주의 학교 주변과 주택가를 한 곳씩 골라 비교했습니다.</small>
  </div>`;
 const gallery=`<div class="gallery">
  <figure class="reveal"><div class="art"><img class="parallax" src="assets/images/tag.webp" alt="제주에서 받은 해커톤 참가 명찰" loading="lazy"></div><figcaption>제주 해커톤 참가 명찰</figcaption></figure>
@@ -93,7 +94,7 @@ const study=`<section id="study" class="block" aria-labelledby="studyTitle">
  ${heading('STUDY','<h2 id="studyTitle">공부법</h2>')}
  <div class="columns">
  <div class="studyLead reveal"><h3>학습 스타일</h3>
- <p>수업 시간에는 먼저 나서기보다 조용히 듣는 편입니다. 배운 내용은 그림이나 예시를 보면서 직접 따라 해 볼 때 가장 잘 이해됩니다.</p>
+ <p>처음 배우는 내용은 그림이나 예시를 보면서 직접 따라 해 볼 때 가장 잘 이해됩니다. 실습을 마치고 나면 제가 어떤 과정을 거쳐 답을 찾았는지 혼자 되짚어 봅니다.</p>
  <svg id="voice" viewBox="0 0 520 128" aria-hidden="true"></svg></div>
  <div class="studyNotes">${join(studyNotes,([title,detail])=>`<article class="reveal"><h3>${title}</h3><p>${detail}</p></article>`)}</div>
  </div>
@@ -102,7 +103,7 @@ const study=`<section id="study" class="block" aria-labelledby="studyTitle">
  <div class="studyCharts" style="--max-count:${Math.max(...studyResults.flatMap(group=>group.counts.map(([,n])=>n)))}">${join(studyResults,studyChart)}</div>
  </section></section>`;
 const skills=`<section id="skills" class="light block" aria-labelledby="reviewTitle">
- ${heading('REFLECTION','<h2 id="reviewTitle">평생학습역량 자기평가</h2>')}
+ ${heading('ASSESSMENT','<h2 id="reviewTitle">평생학습역량 자기평가</h2>')}
  <div class="reviewLabels reveal" aria-hidden="true"><span>역량</span><span>경험을 통해 알게 된 점</span><span>개선할 점과 실천 계획</span></div>
  ${join(competencies,([name,now,plan])=>`<article class="skill reveal">
  <h3>${name}</h3>
@@ -119,10 +120,17 @@ const future=`<section id="future" class="block" aria-label="학습 로드맵">
  ${heading('ROADMAP','학습 로드맵')}
  <div class="columns">
  <div class="ambition reveal"><h2 class="sectionTitle">네트워크<br>엔지니어의 꿈</h2>
- <p>2학년 때는 컴퓨터끼리 어떻게 통신하는지 배웠고, 3학년 때는 데이터를 주고받는 프로그램을 설계해 봤습니다. 이제는 현장에서 네트워크 장비를 다루려면 어떤 기술이 필요한지 알아보려고 합니다.</p>
- <p>AI를 활용하는 서비스가 늘면서 보안에도 관심이 생겼습니다. 데이터가 어떻게 오가는지 공부하면서 그 과정에서 개인 정보를 어떻게 보호하는지도 배우고 싶습니다.</p></div>
+ <p>제가 네트워크 엔지니어가 되고 싶은 이유는 현장에서 직접 장비를 다룰 수 있기 때문입니다. 장비를 연결해 통신이 잘되는지 확인하고, 연결이 끊기면 어디서 문제가 생겼는지 하나씩 짚어 가며 원인을 찾는 일을 해 보고 싶습니다.</p>
+ <p>데이터가 오가는 과정에서 개인 정보를 어떻게 보호할 수 있을지도 궁금합니다. AI를 활용하는 서비스가 늘수록 보안이 더 중요해질 거라고 생각해 네트워크와 보안을 함께 공부하려고 합니다.</p></div>
  <div class="phases"><i id="rail"></i>${join(roadmap,([time,title,p])=>`<article class="phase reveal"><span>${time}</span><h3>${title}</h3><p>${p}</p></article>`)}</div>
  </div></section>
+ <section id="reflection" class="light block" aria-labelledby="reflectionTitle">
+ ${heading('REFLECTION','<h2 id="reflectionTitle">성찰과 계획</h2>')}
+ <div class="reflections">${join(reflections,([title,...paragraphs])=>`<article>
+ <h3 class="reveal">${title}</h3>
+ ${join(paragraphs,p=>`<p class="reveal">${p}</p>`)}
+ </article>`)}</div>
+ </section>
  <section id="credits" class="block" aria-label="AI 활용 내역">${heading('CREDITS','AI 활용 내역')}<div>${aiCopy}</div></section>
  <footer id="end"><canvas id="sky" aria-hidden="true"></canvas>
  <div class="lastLine reveal">${icon('spark','mark')}<h2>꿈을 향해<br>끊임없이 달려갑니다.</h2></div>
@@ -130,6 +138,6 @@ const future=`<section id="future" class="block" aria-label="학습 로드맵">
 $('story').innerHTML=about+journey+work+study+skills+future;
 
 
-const menuLinks=[['start','처음으로'],['about','자기소개'],['journey','대학생활'],['work','프로젝트'],['study','공부법'],['skills','자기평가'],['future','학습 로드맵'],['credits','AI 활용 내역']];
+const menuLinks=[['start','처음으로'],['about','자기소개'],['journey','대학생활'],['work','프로젝트'],['study','공부법'],['skills','자기평가'],['future','학습 로드맵'],['reflection','성찰과 계획'],['credits','AI 활용 내역']];
 const reader=$('reader'),paper=$('paper');
 const menu=`<nav class="directory">${join(menuLinks,([id,name])=>`<a href="#${id}">${name}${icon()}</a>`)}</nav>`;
